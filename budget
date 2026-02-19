@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+#define TRACKING_MONTHS 3
+
+typedef struct {
+    float income;
+    float fixed_costs;
+    float variable_costs;
+    float license_savings;
+    float balance;
+} MonthRecord;
+
+int main() {
+
+    MonthRecord timeline[TRACKING_MONTHS];
+    float total_saved = 0.0;
+
+    printf("=== VERSION 2: ARRAY OF STRUCTS ===\n");
+
+    //  Data Entry: timeline[i]
+    for (int i = 0; i < TRACKING_MONTHS; i++) {
+        printf("\nMonth %d Income: ", i + 1);
+        scanf("%f", &timeline[i].income);
+        
+        printf("Month %d Fixed Costs: ", i + 1);
+        scanf("%f", &timeline[i].fixed_costs);
+        
+        printf("Month %d Variable Costs: ", i + 1);
+        scanf("%f", &timeline[i].variable_costs);
+        
+        printf("Month %d License Savings: ", i + 1);
+        scanf("%f", &timeline[i].license_savings);
+
+        timeline[i].balance = timeline[i].income - timeline[i].fixed_costs - 
+                              timeline[i].variable_costs - timeline[i].license_savings;
+                              
+        total_saved += timeline[i].license_savings;
+    }
+
+
+    printf("\nMonth | Income | Fixed | Variable | Saved | Balance\n");
+    for (int i = 0; i < TRACKING_MONTHS; i++) {
+        printf("%5d | %6.2f | %5.2f | %8.2f | %5.2f | %7.2f\n", 
+               i + 1, timeline[i].income, timeline[i].fixed_costs, 
+               timeline[i].variable_costs, timeline[i].license_savings, timeline[i].balance);
+    }
+
+    return 0;
+}
